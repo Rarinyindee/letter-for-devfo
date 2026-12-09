@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little message for you ♡</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: sans-serif;
+  background: linear-gradient(135deg,#fff0f3,#fff8ee,#fce4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  color: #795b65;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #f4a9bd;
+  animation: float 8s linear infinite;
+  opacity: .7;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  padding: 32px 25px;
+  background: rgba(255,255,255,.85);
+  border-radius: 28px;
+  box-shadow: 0 10px 35px #e8a9bb40;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  border: 1px solid white;
+}
+
+.icon { font-size: 48px; }
+
+h2 { color: #cf8299; font-size: 23px; }
+
+p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+button {
+  border: none;
+  background: #e9a6ba;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0 5px 15px #e9a6ba55;
+}
+
+button:active { transform: scale(.96); }
+
+#message {
+  display: none;
+  text-align: left;
+  margin-top: 20px;
+  background: #fff5f7;
+  border-radius: 18px;
+  padding: 20px;
+  animation: show .8s ease;
+}
+
+@keyframes show {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+  font-size: 12px;
+  color: #c28b9d;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon">💌</div>
+  <h2>ชั้นมีอะไรอยากบอก</h2>
+  <p>
+    ถึงแก คือชั้นอยากให้วันนี้<br>
+    เป็นวันที่ดีของแก ♡
+  </p>
+
+  <button onclick="openMessage()">
+    ยิ้มก่อนอ่านได้มั้ยชั้นขอ 🎀
+  </button>
+
+  <div id="message">
+    <p>
+      ชั้นก็จะไม่พูดหรอกนะว่าชอบแกมั้ย
+      แต่ลองเอาไปคิดดูเองแล้วกันชั้นพูดไม่ค่อยเก่ง
+    </p>
+
+    <p>
+      คือการมีแกอยู่ในชีวิตทุกวันนี้มันก็ดีมากๆเลย
+      ชั้นแฮปปี้มีความสุขดี ไม่ได้รู้สึกว่าต้องพยายามอะไร
+      ไม่รู้เหมือนกันว่าตั้งแต่ตอนไหนที่เริ่มรู้สึกดีกับแก
+      ทั้งที่ก่อนหน้านี้ก็ไม่ได้คิดว่าจะมาอินกับอะไรแบบนี้เลย
+    </p>
+
+    <p>
+      แต่พอเป็นแกแล้วมันก็ เอ่อ
+      มันก็น่ารักดีเหมือนกัน
+      ชั้นรู้สึกว่าเราอยู่ด้วยกันมันก็ดีไปอีกแบบ ว่ามั้ย
+    </p>
+
+    <p>
+      ชั้นมองแกเป็นคนเก่งคนนึงเลยนะ เก่งมากๆด้วย
+      อยากให้แกภูมิใจในตัวเองเย้ออออๆ
+      แกขี้แกล้ง มึนๆ บางทีก็น่าหมั่นเขี้ยวอยากกัด
+      แต่ก็น่ารักดีอะ ไม่รู้สิ มันนุ้บนิ๊บมากๆแหะๆ
+    </p>
+
+    <p>
+      อยากให้แกมีความสุขในทุกๆ วันนะ<br>
+      เหนื่อยก็พัก ไม่ต้องเก่งตลอดเวลาก็ได้
+    </p>
+
+    <center>
+      <h3 style="color:#d68ca3">
+        ขอบคุณที่เข้ามาในชีวิตชั้น อาจจะวีนบ้าง ดีบ้างบางวัน♡
+      </h3>
+      🧸🌷
+    </center>
+  </div>
+
+  <div class="footer">made with a little bit of love ♡</div>
+</div>
+
+<script>
+function openMessage() {
+  document.getElementById("message").style.display = "block";
+  document.querySelector("button").style.display = "none";
+}
+
+for(let i=0; i<18; i++) {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = ["♡","♥","୨୧"][Math.floor(Math.random()*3)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.animationDelay = Math.random()*8 + "s";
+  h.style.fontSize = (15+Math.random()*20) + "px";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
